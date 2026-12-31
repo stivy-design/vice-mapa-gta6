@@ -153,8 +153,8 @@
 <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);
 (function(){var tok=null;try{tok=localStorage.getItem("sb-mzyqcvqlqrsdxkrpydeh-auth-token")}catch(e){}
 var app=false;try{app=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||/[?&]app=1(?!\d)/.test(location.search)}catch(e){}window.VM_APP=app;
-window.VSL_EARLY=!tok&&!app&&!/obrigado|ups=teste|[?&#]entrar(?![\w-])|[?&]direto=1(?!\d)/.test(location.search+location.hash)&&!/^#(privacidade|termos|admin)$/.test(location.hash);
-if(!window.VSL_EARLY&&tok)return;var h=document.head;
+window.VSL_EARLY=false;
+return;var h=document.head;
 [["preload","https://scripts.converteai.net//613a7dd5-3558-461c-8f5c-9f5e680e6ff4/players/6b051949e0036737ed9233be/v4/player.js","script"],["preload","https://scripts.converteai.net//lib/js/smartplayer-wc/v4/smartplayer.js","script"],["dns-prefetch","https://m3u8.vturb.net/"],["dns-prefetch","https://scripts.converteai.net/"],["dns-prefetch","https://images.converteai.net/"],["dns-prefetch","https://license.vturb.com/"]].forEach(function(l){var e=document.createElement("link");e.rel=l[0];e.href=l[1];if(l[2]){e.as=l[2];if(l[2]==="fetch")e.crossOrigin="anonymous"}h.appendChild(e)})})();</script><link rel="preload" href="https://scripts.converteai.net//613a7dd5-3558-461c-8f5c-9f5e680e6ff4/players/6b051949e0036737ed9233be/v4/player.js" as="script"><link rel="preload" href="https://scripts.converteai.net//lib/js/smartplayer-wc/v4/smartplayer.js" as="script"><link rel="dns-prefetch" href="https://m3u8.vturb.net/"><link rel="dns-prefetch" href="https://scripts.converteai.net/"><link rel="dns-prefetch" href="https://images.converteai.net/"><link rel="dns-prefetch" href="https://license.vturb.com/"><link rel="preload" href="https://scripts.converteai.net//613a7dd5-3558-461c-8f5c-9f5e680e6ff4/players/6b051949e0036737ed9233be/v4/player.js" as="script"><link rel="preload" href="https://scripts.converteai.net//lib/js/smartplayer-wc/v4/smartplayer.js" as="script"><link rel="dns-prefetch" href="https://m3u8.vturb.net/"><link rel="dns-prefetch" href="https://scripts.converteai.net/"><link rel="dns-prefetch" href="https://images.converteai.net/"><link rel="dns-prefetch" href="https://license.vturb.com/">
 <!-- [Vetrix Pixel Cleaner: Pixel Original do Concorrente Removido] --><!-- [Vetrix Pixel Cleaner: Pixel Original do Concorrente Removido] -->
 <meta property="og:title" content="Vice Mapa · Mapa interativo de GTA 6">
@@ -4126,8 +4126,8 @@ $('#vgo').addEventListener('click',()=>{fz('vsl_explorar');closeVsl();if(travado
 if(FREE_LOCK){$('#vgo').innerHTML='<span class="ms">lock_open</span>LIBERAR MEU ACESSO<span class="ms">arrow_forward</span>';const sm=$('#vcta small');if(sm)sm.textContent='Pagamento único · liberado na hora'}
 window.VMfz=fz;window.VMcloseVsl=closeVsl;window.VMvipGo=()=>{closeVsl();if(travado()){render();vipGate()}};
 let authChecked=false;
-function vslSync(){if(isVip||isAdmin())closeVsl();else if(authChecked)openVsl()}
-if(window.VSL_EARLY)openVsl();
+function vslSync(){closeVsl()}
+// Vídeo de apresentação removido: o mapa abre diretamente, sem tela inicial.
 
 
 
