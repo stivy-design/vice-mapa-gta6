@@ -4616,6 +4616,7 @@ fetch('locais.json').then(r=>r.json()).then(async D=>{
   if(/lendario=ok/.test(upsQ())){
     if(user){toast('Pagamento recebido! Ativando seu Lendário…');let n=0;const tm=setInterval(async()=>{n++;await lendSync();if(LEND.on){clearInterval(tm);toast('Lendário ativado! Bora pegar tudo');openLend('rota')}else if(n>=20){clearInterval(tm);toast('Seu Lendário está sendo ativado. Se não aparecer em alguns minutos, saia e entre de novo.')}},3000)}
     else{toast('Lendário garantido! Ele aparece no menu assim que você entrar');openLogin('Lendário garantido! Se ainda não criou sua senha, crie agora com o e-mail da compra.','primeiro')}}
+  else if(/[?&]cadastro=1(?!\\d)/.test(upsQ()))openLogin('Pagamento confirmado pela Cakto? Use o mesmo e-mail da compra para criar sua senha e acessar o VIP.','primeiro');
   else if(/obrigado|ups=teste/.test(upsQ())){if(upsEligible())openUps();else openLogin(UPS_MSG,'primeiro')}
   else if((/[?&#]entrar(?![\w-])/.test(upsQ())||window.VM_APP)&&!user)openLogin('Bem-vindo de volta! Entre com o e-mail da compra e sua senha. Primeiro acesso? Toque em "Criar minha senha".','entrar');
   if(location.hash==='#admin'){toast('Modo admin: clique no mapa para copiar a posição');map.on('click',e=>{const t=`${e.latlng.lng.toFixed(2)}, ${(-e.latlng.lat).toFixed(2)}`;navigator.clipboard?.writeText(t);toast('Posição px, py: '+t)})}
