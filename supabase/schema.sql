@@ -526,7 +526,7 @@ grant execute on function public.vp_admin_status() to authenticated;
 commit;
 
 -- IMPORTANTE — itens que ainda precisam de implementação antes do site ficar funcional:
--- 1) O index.html usa window.CFG; o arquivo config.js define essa configuração.
+-- 1) O index.html lê window.MAPA_CONFIG; o arquivo config.js define essa configuração.
 -- 2) Criar a Edge Function de primeiro acesso/cadastro e o webhook do Mercado Pago.
 -- 3) Migrar/revalidar compras existentes; este banco novo não recebe dados do banco antigo.
 -- 4) O painel possui RPCs básicas; leads, eventos e Vice Pass dependem da integração de pagamento.
