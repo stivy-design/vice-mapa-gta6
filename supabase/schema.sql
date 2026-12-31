@@ -459,7 +459,7 @@ language plpgsql
 stable
 security definer
 set search_path = public, auth, pg_temp
-as $
+as $$
 declare
   resultado jsonb;
 begin
@@ -492,7 +492,7 @@ begin
 
   return resultado;
 end;
-$;
+$$;
 
 create or replace function public.vp_admin_status()
 returns table (
@@ -507,7 +507,7 @@ language plpgsql
 stable
 security definer
 set search_path = public, pg_temp
-as $
+as $$
 begin
   if not public.is_admin() then
     raise exception 'Acesso restrito ao administrador' using errcode = '42501';
@@ -515,7 +515,7 @@ begin
   -- Retorna vazio até existir integração própria do Vice Pass.
   return;
 end;
-$;
+$$;
 
 revoke all on function public.admin_overview() from public;
 revoke all on function public.vp_admin_status() from public;
