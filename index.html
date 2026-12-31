@@ -3370,6 +3370,7 @@ let found=new Set(store.get('ml_found',[])),saved=new Set(store.get('ml_saved',[
 document.querySelectorAll('#splashsun').forEach(s=>{[58,68,77,85].forEach((t,i)=>{const r=document.createElement('i');r.style.top=t+'%';r.style.height=(2+i)+'px';s.appendChild(r)})});
 
 const B=([x0,y0,x1,y1])=>L.latLngBounds([-y1,x0],[-y0,x1]);
+const mapEl=document.getElementById('map');if(mapEl){mapEl.innerHTML='';mapEl.className='';mapEl.removeAttribute('style');mapEl.setAttribute('tabindex','0');}
 const map=L.map('map',{crs:L.CRS.Simple,minZoom:0,maxZoom:5,zoomSnap:.25,zoomControl:false,maxBounds:B([40,40,740,880]),maxBoundsViscosity:.8});
 map.attributionControl.remove();
 const BASEL=L.imageOverlay('map/'+CHUNKS.base[0][0],B(CHUNKS.base[0][1])).addTo(map);
