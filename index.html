@@ -2898,7 +2898,7 @@ body.promo-on .promobar{display:flex}body.vsl-on .promobar{display:none}
 #guiabody .cards a.gbuy .ms{font-size:17px;color:#fc5af7}#guiabody .cards a.gbuy:hover{background:#fc5af712}
 #guiabody .gic{display:flex;align-items:center;gap:10px;margin:2px 0 4px}#guiabody .gic .ms{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);font-size:24px}
 #guiabody .gpr{display:inline-flex;align-items:center;gap:5px;margin:2px 0 8px;font:800 13px Inter,sans-serif;color:#fff}#guiabody .gpr .ms{font-size:16px;color:var(--c)}</style><link rel="dns-prefetch" href="https://cdn.converteai.net/"><script src="https://scripts.converteai.net//lib/js/smartplayer-wc/v4/smartplayer.js" id="vturb-smartplayer-js" fetchpriority="high"></script><style>.apager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:12px 0 4px;color:var(--mute);font:500 13px Inter,sans-serif}.apager b{color:#fff}.apager label{display:flex;align-items:center;gap:8px}.apager select{background:#ffffff10;color:#fff;border:1px solid #ffffff22;border-radius:9px;padding:6px 8px;font:600 13px Inter,sans-serif}.apager select option{background:#141018}.apbtns{display:flex;align-items:center;gap:6px}.apbtns button{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;cursor:pointer}.apbtns button:disabled{opacity:.35;cursor:default}.apbtns>span{padding:0 6px}</style><link rel="preload" href="https://cdn.converteai.net//613a7dd5-3558-461c-8f5c-9f5e680e6ff4/6b051941e34a7e03d4e56f2b/main.m3u8" as="fetch" crossorigin="anonymous"></head>
-<body class="vsl-on trv-on">
+<body class="trv-on">
 <div class="splash done" id="splash"><div class="in"><h1><img src="arquivos/752d4164553a0133.webp" alt="Vice Mapa" class="slogo"></h1><p>Carregando o mapa interativo…</p></div></div>
 <header>
   <a class="brand" href="https://vicemapa.com/" id="home-logo" aria-label="Vice Mapa: voltar para o mapa"><img src="arquivos/568d0e118bf5029e.webp" alt="Vice Mapa · Mapa interativo de GTA VI" class="blogo" width="110" height="55"></a>
@@ -3289,7 +3289,7 @@ body.promo-on .promobar{display:flex}body.vsl-on .promobar{display:none}
 <p class="rnote">Quando o tempo acabar, o preço volta para R$ 27,90.</p>
 </div></div></div>
 <button type="button" class="trvbar" id="trvbar" data-vip="Acesso VIP"><span class="ms">lock</span><span class="trvt"><b>Mapa bloqueado</b><small>+1.700 locais marcados esperando por você</small></span><span class="trvgo">Liberar acesso<span class="ms">arrow_forward</span></span></button>
-<div class="vsl" id="vsl" role="dialog" aria-modal="true" aria-label="Vídeo de apresentação do Vice Mapa">
+<div class="vsl" id="vsl" hidden role="dialog" aria-modal="true" aria-label="Vídeo de apresentação do Vice Mapa">
   <div class="vin">
     <img src="arquivos/568d0e118bf5029e.webp" alt="Vice Mapa" class="vlogo" width="150" height="54">
     <div class="vndr"><img src="arquivos/bc4282fe843bd120.webp" alt="Vander" width="122" height="52"><span>Parabéns! Você foi indicado pelo <b>Vander</b></span></div>
@@ -4119,8 +4119,11 @@ function openVsl(){
   addEventListener('blur',()=>{if(VSL.open&&document.activeElement&&$('#vplayer').contains(document.activeElement))vslStart()});
 }
 function closeVsl(){
-  if(!VSL.open)return;VSL.open=false;clearTimeout(VSL.timer);clearInterval(VSL.poll);clearTimeout(VSL.fail);
-  $('#vplayer').innerHTML='';$('#vsl').hidden=true;document.body.classList.remove('vsl-on');
+  VSL.open=false;clearTimeout(VSL.timer);clearInterval(VSL.poll);clearTimeout(VSL.fail);
+  const player=$('#vplayer'),screen=$('#vsl');
+  if(player)player.innerHTML='';
+  if(screen)screen.hidden=true;
+  document.body.classList.remove('vsl-on');
 }
 $('#vgo').addEventListener('click',()=>{fz('vsl_explorar');closeVsl();if(travado()){render();vipGate()}else toast('Bem-vindo ao Vice Mapa! Explore à vontade')});
 if(FREE_LOCK){$('#vgo').innerHTML='<span class="ms">lock_open</span>LIBERAR MEU ACESSO<span class="ms">arrow_forward</span>';const sm=$('#vcta small');if(sm)sm.textContent='Pagamento único · liberado na hora'}
