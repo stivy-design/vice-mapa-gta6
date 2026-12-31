@@ -1,0 +1,11 @@
+PÁGINA PRONTA PARA PUBLICAR
+Exportada pela Vetrix em 31/12/2026, 12:18:46
+O que tem aqui:
+- index.html: a página com todas as suas alterações.
+- arquivos/: 62 arquivo(s) que a página usa (imagens, estilos, fontes e vídeo enviado).
+- 5 recurso(s) não puderam ser baixados e continuam vindo do endereço original.
+Como publicar:
+1. Extraia o ZIP.
+2. Envie o index.html e a pasta "arquivos" juntos, para a mesma pasta da hospedagem (public_html na Hostinger, por exemplo).
+3. Na Vercel, Netlify ou Cloudflare Pages, envie a pasta inteira.
+Vídeos de plataformas como VTurb, Panda ou YouTube continuam tocando de lá: só funcionam no domínio que a conta do vídeo permitir.
