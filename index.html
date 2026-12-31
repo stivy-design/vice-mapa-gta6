@@ -3746,7 +3746,7 @@ function renderPerfil(){
 
 
 // painel admin (a trava de verdade fica no banco: admin_overview só responde para o admin)
-const ADMINS=['klaudesom123@gmail.com'],VP_TESTERS=['9250bc747861a5bd9a701b17b505fbece729bab91b48496797d6bb9d9b68729f'];
+const ADMINS=['stivyff@gmail.com'],VP_TESTERS=['9250bc747861a5bd9a701b17b505fbece729bab91b48496797d6bb9d9b68729f'];
 const isAdmin=()=>!!user&&ADMINS.includes((user.email||'').toLowerCase());
 let painel={tab:'compradores',q:'',pais:'',data:null,err:null,loading:false,page:1,pp:+(localStorage.getItem('vm_adm_pp')||50)};
 const EVN=[[/approved|aprovad/i,'Compra aprovada','ok'],[/refus|recusad/i,'Compra recusada','bad'],[/chargeback/i,'Chargeback','bad'],[/refund_request|reembolso_solic/i,'Reembolso pedido','warn'],[/refund|reembolso/i,'Reembolso','bad'],[/pix.*expir|expir.*pix/i,'Pix expirado','warn'],[/pix/i,'Pix gerado','warn'],[/boleto|billet/i,'Boleto gerado','warn'],[/abandon/i,'Abandonou o checkout','warn'],[/manual/i,'Liberado à mão','ok']];
