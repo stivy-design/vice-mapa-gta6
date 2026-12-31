@@ -200,6 +200,11 @@ create table if not exists public.vip_cheats (
   category text,
   description text,
   content jsonb not null default '{}'::jsonb,
+  name text,
+  effect text,
+  unlock text,
+  ps_code text,
+  xbox_code text,
   created_at timestamptz not null default now()
 );
 
@@ -228,6 +233,15 @@ create table if not exists public.lendario_itens (
   titulo text,
   descricao text,
   dados jsonb not null default '{}'::jsonb,
+  fase text,
+  quando text,
+  resumo text,
+  rende text,
+  risco text,
+  status text not null default 'relatado',
+  px numeric,
+  py numeric,
+  rota jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now()
 );
 
@@ -516,5 +530,5 @@ commit;
 -- 2) Criar a Edge Function de primeiro acesso/cadastro e o webhook do Mercado Pago.
 -- 3) Migrar/revalidar compras existentes; este banco novo não recebe dados do banco antigo.
 -- 4) O painel possui RPCs básicas; leads, eventos e Vice Pass dependem da integração de pagamento.
--- 5) Conferir os campos do conteúdo VIP/Lendário com os dados reais antes de inserir conteúdo.
+-- 5) Os campos usados pela interface de códigos e Lendário estão previstos; validar os dados reais antes de inserir conteúdo.
 -- 6) O administrador deve criar sua conta no Supabase Auth usando stivyff@gmail.com.
