@@ -388,12 +388,133 @@ create policy rei_reports_admin_read on public.rei_reports
 for select to authenticated
 using (public.is_admin());
 
+
+-- 12) Rastreamento básico do funil usado pela página pública.
+create table if not exists public.funil (
+  id bigserial primary key,
+  sid text not null,
+  etapa text not null,
+  camp text,
+  src text,
+  dev text,
+  lang text,
+  vip boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index if not exists funil_created_at_idx on public.funil (created_at desc);
+create index if not exists funil_sid_idx on public.funil (sid);
+alter table public.funil enable row level security;
+drop policy if exists funil_insert_public on public.funil;
+create policy funil_insert_public on public.funil
+for insert to anon, authenticated with check (
+  length(sid) between 1 and 100 and length(etapa) between 1 and 80
+);
+drop policy if exists funil_admin_read on public.funil;
+create policy funil_admin_read on public.funil
+for select to authenticated using (public.is_admin());
+grant insert on public.funil to anon, authenticated;
+grant select on public.funil to authenticated;
+
+-- 13) Notícias exibidas na área de novidades e gerenciadas pelo admin.
+create table if not exists public.noticias (
+  id bigserial primary key,
+  titulo text not null,
+  resumo text not null,
+  categoria text not null default 'Novidade',
+  fonte_nome text,
+  fonte_url text,
+  publicado_em date not null default current_date,
+  published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+alter table public.noticias enable row level security;
+drop policy if exists noticias_public_read on public.noticias;
+create policy noticias_public_read on public.noticias
+for select to anon, authenticated using (published = true or public.is_admin());
+drop policy if exists noticias_admin_manage on public.noticias;
+create policy noticias_admin_manage on public.noticias
+for all to authenticated using (public.is_admin()) with check (public.is_admin());
+grant select on public.noticias to anon, authenticated;
+grant insert, update, delete on public.noticias to authenticated;
+
+-- 14) RPCs esperadas pelo painel atual.
+-- Compras/eventos e Vice Pass só serão completos após integrar o provedor de pagamento.
+create or replace function public.admin_overview()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public, auth, pg_temp
+as $
+declare
+  resultado jsonb;
+begin
+  if not public.is_admin() then
+    raise exception 'Acesso restrito ao administrador' using errcode = '42501';
+  end if;
+
+  select jsonb_build_object(
+    'compradores', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'email', v.email,
+        'name', v.name,
+        'status', v.status,
+        'created_at', v.created_at,
+        'cakto_order', v.cakto_order,
+        'conta_criada', exists (
+          select 1 from auth.users u where lower(u.email) = lower(v.email)
+        ),
+        'ultimo_login', (
+          select u.last_sign_in_at from auth.users u
+          where lower(u.email) = lower(v.email) limit 1
+        ),
+        'phone', null
+      ) order by v.created_at desc)
+      from public.vip_access v
+    ), '[]'::jsonb),
+    'leads', '[]'::jsonb,
+    'eventos', '[]'::jsonb
+  ) into resultado;
+
+  return resultado;
+end;
+$;
+
+create or replace function public.vp_admin_status()
+returns table (
+  email text,
+  vence_em timestamptz,
+  status text,
+  primeiro_acesso timestamptz,
+  ultimo_acesso timestamptz,
+  criado_em timestamptz
+)
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $
+begin
+  if not public.is_admin() then
+    raise exception 'Acesso restrito ao administrador' using errcode = '42501';
+  end if;
+  -- Retorna vazio até existir integração própria do Vice Pass.
+  return;
+end;
+$;
+
+revoke all on function public.admin_overview() from public;
+revoke all on function public.vp_admin_status() from public;
+grant execute on function public.admin_overview() to authenticated;
+grant execute on function public.vp_admin_status() to authenticated;
+
+
 commit;
 
 -- IMPORTANTE — itens que ainda precisam de implementação antes do site ficar funcional:
--- 1) Ajustar o front-end para usar window.CFG (o index atual declara window.MAPA_CONFIG).
+-- 1) O index.html usa window.CFG; o arquivo config.js define essa configuração.
 -- 2) Criar a Edge Function de primeiro acesso/cadastro e o webhook do Mercado Pago.
 -- 3) Migrar/revalidar compras existentes; este banco novo não recebe dados do banco antigo.
--- 4) Adaptar o painel: vp_admin_status/admin_overview e os campos exatos do relatório administrativo.
+-- 4) O painel possui RPCs básicas; leads, eventos e Vice Pass dependem da integração de pagamento.
 -- 5) Conferir os campos do conteúdo VIP/Lendário com os dados reais antes de inserir conteúdo.
 -- 6) O administrador deve criar sua conta no Supabase Auth usando stivyff@gmail.com.
