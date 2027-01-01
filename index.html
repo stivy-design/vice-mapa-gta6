@@ -4437,7 +4437,7 @@ function showView(v){
   if(v==='novidades')renderNews();
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-cred]'))setTimeout(()=>document.getElementById('creditos')?.scrollIntoView({behavior:'smooth',block:'center'}),350);if(e.target.closest('[data-aviso]'))setTimeout(()=>document.getElementById('avisolegal')?.scrollIntoView({behavior:'smooth',block:'center'}),350)});
-document.querySelectorAll('.view').forEach(v=>v.insertAdjacentHTML('beforeend',`<footer class="sitefoot"><p>© 2026 Vice Mapa · Projeto de fãs, sem ligação com a Rockstar Games ou a Take-Two · <a href="#termos" data-aviso>Aviso legal</a> · <a href="#termos" data-cred>Créditos</a> · <a href="#termos">Termos de Uso</a> · <a href="#privacidade">Política de Privacidade</a></p></footer>`));
+// Rodapés já existem em cada seção; não inserir novamente para evitar duplicação.
 $('#focusoff').onclick=clearFocus;
 setDiscord();
 $('#home-logo').onclick=e=>{e.preventDefault();clearFocus();closeAll();closeAmenu();$('#panel')?.classList.remove('open');history.replaceState(null,'',location.pathname);showView('mapa');map.closePopup();fitHome()};
