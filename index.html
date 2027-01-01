@@ -1376,7 +1376,7 @@ nav button[data-view="novidades"]{position:relative}.ndot{position:absolute;top:
 
 /* mapa */
 main{position:absolute;inset:0;overflow:hidden}
-#map{position:absolute;inset:0;background-color:#2f90b0;background-image:url('/19ec1c3253976ed6.webp');background-position:center;background-repeat:no-repeat;background-size:contain;z-index:0}
+#map{position:absolute;inset:0;background:#2f90b0;z-index:0}
 /* visão 3D inclinada */
 main.tilt{perspective:var(--tp,1000px);perspective-origin:50% 0}
 main.tilt #map{top:var(--tt,-70%);left:-45%;right:-45%;transform:rotateX(var(--ta,50deg));transform-origin:50% 100%;transform-style:preserve-3d;overflow:visible!important;transition:none}
@@ -1392,7 +1392,7 @@ main.tilt .sky{opacity:1}
 #tilt.locked .tlk{display:grid}#tilt.locked .t3{color:#ffd36b}
 #tilt.on{background:linear-gradient(180deg,#ff8ffb,#fc5af7);color:#1a0620}
 @media(max-width:600px){main.tilt{--ta:46deg;--tt:-60%}}
-#map.night{background-color:#302d77;background-image:url('/19ec1c3253976ed6.webp');background-position:center;background-repeat:no-repeat;background-size:contain}
+#map.night{background:#302d77}
 .vign{position:absolute;inset:0;pointer-events:none;z-index:500;background:radial-gradient(ellipse at 60% 50%,transparent 55%,rgba(18,8,31,.55) 100%)}
 #map.night~.vign{background:radial-gradient(ellipse at 60% 50%,transparent 50%,rgba(12,8,40,.6) 100%)}
 
@@ -3374,7 +3374,7 @@ const B=([x0,y0,x1,y1])=>L.latLngBounds([-y1,x0],[-y0,x1]);
 const mapEl=document.getElementById('map');if(mapEl){mapEl.innerHTML='';mapEl.className='';mapEl.removeAttribute('style');mapEl.setAttribute('tabindex','0');}
 const map=L.map('map',{crs:L.CRS.Simple,minZoom:0,maxZoom:5,zoomSnap:.25,zoomControl:false,maxBounds:B([40,40,740,880]),maxBoundsViscosity:.8});
 map.attributionControl.remove();
-const BASEL=L.imageOverlay(CHUNKS.base[0][0],B(CHUNKS.base[0][1])).addTo(map);
+const BASEL=L.imageOverlay('/'+CHUNKS.base[0][0],B(CHUNKS.base[0][1]),{opacity:1,interactive:false}).addTo(map);
 const HI=CHUNKS.hi.map(([f,b])=>L.imageOverlay('map/'+f,B(b)));const updHi=()=>{const z=map.getZoom(),vb=map.getBounds().pad(.35);HI.forEach(l=>{const w=z>=1.75&&vb.intersects(l.getBounds());if(w&&!map.hasLayer(l))l.addTo(map);else if(!w&&map.hasLayer(l))l.remove()})};
 const MOB=()=>matchMedia('(max-width:900px),(max-height:520px)').matches;
 const HOME=B([200,190,600,760]);
