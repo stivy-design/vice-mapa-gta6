@@ -4626,7 +4626,14 @@ fetch('locais.json').then(r=>r.json()).then(async D=>{
   else if(/obrigado|ups=teste/.test(upsQ())){if(upsEligible())openUps();else openLogin(UPS_MSG,'primeiro')}
   else if((/[?&#]entrar(?![\w-])/.test(upsQ())||window.VM_APP)&&!user)openLogin('Bem-vindo de volta! Entre com o e-mail da compra e sua senha. Primeiro acesso? Toque em "Criar minha senha".','entrar');
   if(location.hash==='#admin'){toast('Modo admin: clique no mapa para copiar a posição');map.on('click',e=>{const t=`${e.latlng.lng.toFixed(2)}, ${(-e.latlng.lat).toFixed(2)}`;navigator.clipboard?.writeText(t);toast('Posição px, py: '+t)})}
-}).catch(()=>{$('#total').textContent='Erro ao carregar';endSplash()});
+}).catch(err=>{
+  console.error('[Vice Mapa] Falha ao carregar locais.json:',err);
+  const total=$('#total');if(total)total.textContent='Mapa em manutenção';
+  const ptxt=$('#ptxt');if(ptxt)ptxt.textContent='Os dados dos locais não foram encontrados. Estamos preparando a restauração do mapa.';
+  const list=$('#list');if(list)list.innerHTML=`<div class="vipbox vm-load-error"><h4><span class="ms">info</span>Conteúdo temporariamente indisponível</h4><p>O mapa visual abriu, mas a base de locais não está instalada nesta versão. Busca, filtros e marcadores voltarão quando os arquivos originais forem restaurados.</p><button type="button" class="pri" data-vip="Acesso VIP">Conhecer o acesso VIP</button></div>`;
+  const splash=$('#splash');if(splash){const p=splash.querySelector('p');if(p)p.textContent='Mapa em manutenção — conteúdo sendo restaurado.'}
+  endSplash();
+});
 }
 </script>
 <script src="https://vicemapa.com/app-instalar.js?v=4" defer=""></script>
@@ -4935,6 +4942,13 @@ fetch('locais.json').then(r=>r.json()).then(async D=>{
   overflow: hidden;
   flex-shrink: 0;
 }
+
+/* Estado de manutenção: apresentação consistente quando a base de locais ainda não existe */
+.vm-load-error{margin:14px;padding:18px;border:1px solid rgba(255,79,216,.35);border-radius:16px;background:linear-gradient(145deg,rgba(31,19,43,.97),rgba(12,15,27,.97));box-shadow:0 12px 32px #0005}
+.vm-load-error h4{display:flex;align-items:center;gap:9px;margin:0 0 8px;color:#fff;font:700 15px/1.35 Inter,system-ui,sans-serif}
+.vm-load-error h4 .ms{color:#ff63df}
+.vm-load-error p{margin:0 0 14px;color:#c9c0d2;font:400 13px/1.55 Inter,system-ui,sans-serif}
+.vm-load-error .pri{min-height:42px;border:0;border-radius:11px;padding:0 16px;font:700 13px Inter,system-ui,sans-serif}
 </style>
 
 
