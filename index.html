@@ -3288,7 +3288,7 @@ body.promo-on .promobar{display:flex}body.vsl-on .promobar{display:none}
 <div class="rtr"><span><span class="ms">bolt</span>Liberado na hora</span><span><span class="ms">sports_esports</span>PS5, Xbox e PC</span><span><span class="ms">shield</span>7 dias de garantia</span></div>
 <p class="rnote">Quando o tempo acabar, o preço volta para R$ 27,90.</p>
 </div></div></div>
-<button type="button" class="trvbar" id="trvbar" data-vip="Acesso VIP"><span class="ms">lock</span><span class="trvt"><b>Mapa bloqueado</b><small>+1.700 locais marcados esperando por você</small></span><span class="trvgo">Liberar acesso<span class="ms">arrow_forward</span></span></button>
+<button type="button" class="trvbar" id="trvbar" data-vip="Acesso VIP"><span class="ms">lock</span><span class="trvt"><b>Você está vendo a prévia do mapa</b><small>Explore alguns marcadores. Desbloqueie os locais e detalhes completos no VIP.</small></span><span class="trvgo">Conhecer VIP<span class="ms">arrow_forward</span></span></button>
 <div class="vsl" id="vsl" hidden role="dialog" aria-modal="true" aria-label="Vídeo de apresentação do Vice Mapa">
   <div class="vin">
     <img src="arquivos/568d0e118bf5029e.webp" alt="Vice Mapa" class="vlogo" width="150" height="54">
@@ -3464,8 +3464,13 @@ function clearFocus(){if(!focusId)return;focusId=null;$('#focusbar').classList.r
 function render(){
   let VPF=null;try{VPF=typeof window.VPF==='function'?window.VPF:null}catch(e){}
   {const tb=$('#trvbar'),tv=travado();if(tb)tb.hidden=!tv;document.body.classList.toggle('trv-on',tv)}
+  const locked=travado();
+  // Prévia pública: mantém alguns marcadores de demonstração, distribuídos por categoria.
+  // Os detalhes continuam protegidos: clicar em qualquer marcador abre a oferta VIP.
+  const previewIds=new Set();
+  if(locked){const perCat={};for(const q of PTS){if(q.rei||q.vip)continue;const k=q.c||'outros';perCat[k]=(perCat[k]||0);if(perCat[k]<2){previewIds.add(q.id);perCat[k]++}}}
   const hf=hideFound(),far=map.getZoom()<1.5,bd=map.getBounds().pad(.35);
-  for(const p of PTS){const d=dots[p.id],show=!travado()&&(focusId?p.id===focusId:(VPF?VPF(p):catOn[p.c]&&!(hf&&found.has(p.id))));
+  for(const p of PTS){const d=dots[p.id],show=locked?previewIds.has(p.id):(focusId?p.id===focusId:(VPF?VPF(p):catOn[p.c]&&!(hf&&found.has(p.id))));
     const keep=p.id===selected||p.id===focusId,wm=show&&(keep||(!far&&bd.contains([-p.py,p.px]))),wd=show&&far&&!keep;
     let m=_mk[p.id];if(wm){if(!m)m=mkMarker(p);if(!map.hasLayer(m))m.addTo(map)}else if(m&&map.hasLayer(m)&&p.id!==selected)m.remove();
     if(d){if(wd){const f=found.has(p.id);if(d._f!==f){d._f=f;d.setStyle({fillOpacity:f?.35:1,opacity:f?.35:1})}if(!map.hasLayer(d))d.addTo(map)}else if(map.hasLayer(d))d.remove()}}
